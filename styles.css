@@ -270,7 +270,6 @@ h4 { margin: 0; font-size: var(--text-md); font-weight: 500; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .settle, .packet { animation: none; }
-  .motion { display: none; }
+  .settle { animation: none; }
   .btn:active { transform: none; }
 }

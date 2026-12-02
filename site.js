@@ -1,5 +1,6 @@
 // Animations rebuilt from real run data: the FaunaCodec deer clip (H.264 run) and the FovCon Inter4K window 0878.
-// Every figure is readable without this script; with reduced motion each one stays on its still frame.
+// Every figure is readable without this script. With reduced motion turned on in the system, nothing starts by
+// itself: each figure waits on its still frame until its Play button is pressed.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pad2 = (n) => String(n).padStart(2, '0');
@@ -8,17 +9,18 @@
 
   // One loop drives every figure that is on screen and not paused.
   const add = (el, a) => {
-    a.el = el; a.visible = false; a.paused = false; a.t = 0;
+    a.el = el; a.visible = false; a.t = 0;
     const btn = el.querySelector('.motion');
+    const show = () => {
+      el.classList.toggle('is-paused', a.paused);
+      if (btn) { btn.setAttribute('aria-pressed', String(a.paused)); btn.textContent = a.paused ? 'Play' : 'Pause'; }
+    };
+    a.paused = reduce.matches;
     if (btn) {
       btn.hidden = false;
-      btn.addEventListener('click', () => {
-        a.paused = !a.paused;
-        btn.setAttribute('aria-pressed', String(a.paused));
-        btn.textContent = a.paused ? 'Play' : 'Pause';
-        el.classList.toggle('is-paused', a.paused);
-      });
+      btn.addEventListener('click', () => { a.paused = !a.paused; show(); });
     }
+    show();
     anims.push(a);
     return a;
   };
@@ -30,7 +32,7 @@
   let last = performance.now();
   const loop = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (!reduce.matches) for (const a of anims) if (a.visible && !a.paused && a.ready) { a.t += dt; a.tick(a.t); }
+    for (const a of anims) if (a.visible && !a.paused && a.ready) { a.t += dt; a.tick(a.t); }
     requestAnimationFrame(loop);
   };
 
@@ -123,7 +125,6 @@
       },
     });
     io.observe(lanes);
-    reduce.addEventListener('change', () => { if (reduce.matches) order.forEach((td) => td.classList.remove('is-off')); });
     a.shown = -1;
   }
 
