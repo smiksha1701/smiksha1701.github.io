@@ -91,7 +91,7 @@ main > section + section { border-top: var(--rule-hair) solid var(--color-rule);
 .statement__text h2 { margin-bottom: 0; }
 
 .anim__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
-.motion { min-height: 32px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: none; color: var(--color-ink); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.motion { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); background: none; color: var(--color-ink); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .motion:hover { background: var(--color-paper-3); border-color: var(--color-muted); }
 .motion:active { background: var(--color-paper); }
 .motion:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
