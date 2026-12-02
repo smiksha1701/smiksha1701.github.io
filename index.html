@@ -1,10 +1,215 @@
-<html>
-    <head>
-        <title>
-            CV
-        </title>
-    </head>
-    <body>
-        <embed id="frPDF" height="100%" width="100%" src="cv.pdf" type="application/pdf"></embed>
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mykhailo Sakevych</title>
+  <meta name="description" content="Mykhailo Sakevych, PhD student in computer science at Texas State University. Generative models for compressed video, VR streaming and motion synthesis.">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=ranade@400,500,600&f[]=gambarino@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/market-bicubic.webp" fetchpriority="high">
+</head>
+<body>
+  <a class="skip" href="#research">Skip to research</a>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="wordmark" href="#top">Mykhailo Sakevych</a>
+      <ul class="nav__links">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#papers">Papers</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+      <a class="pill nav__action" href="mailto:sakevich2001@gmail.com">Email me</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-head">
+      <div class="container hero__inner">
+        <figure class="hero__stage">
+          <div class="fovea" tabindex="0" role="img"
+               aria-label="A market street frame decoded from H.264. Inside a movable circle the FovCon student upscales the frame; outside it is plain bicubic. Arrow keys move the circle.">
+            <img class="fovea__base" src="assets/market-bicubic.webp" width="1024" height="414" alt="" fetchpriority="high">
+            <img class="fovea__lens" src="assets/market-fovcon.webp" width="1024" height="414" alt="">
+            <span class="fovea__ring" aria-hidden="true"></span>
+          </div>
+          <figcaption class="hero__caption">Point anywhere: a FovCon student inside the circle, bicubic outside.</figcaption>
+        </figure>
+
+        <div class="hero__text">
+          <h1 id="hero-head">Small video, sharp where it matters.</h1>
+          <div class="hero__side">
+            <p class="lead">Mykhailo Sakevych, Texas State PhD student, building generative models for compressed video.</p>
+            <div class="hero__actions">
+              <a class="rec" href="#research"><span class="rec__well" aria-hidden="true"><span class="rec__cap"></span></span>Read the research</a>
+              <a class="pill" href="cv.pdf">Download CV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="research" aria-label="Research projects">
+      <div class="container">
+
+        <article class="project">
+          <div class="project__pane">
+            <h2>FaunaCodec</h2>
+            <p class="lead">Camera traps send the animal sharp and the background cheap.</p>
+            <p class="meta">Presented at IEEE ICTAI 2026, Boca Raton, November 2026</p>
+            <a class="link" href="https://github.com/imics-lab/FaunaCodec">Code on GitHub</a>
+          </div>
+          <div class="project__reel">
+            <div class="figure-serif">
+              <p class="figure-serif__num">80%</p>
+              <p class="figure-serif__label">less data sent at best, 46% at worst, across DCVC, H.264, H.265 and AV1, with the animal still found by the detector.</p>
+            </div>
+            <figure class="capture" data-kind="product">
+              <img src="assets/faunacodec-system.webp" width="1664" height="450" loading="lazy" alt="System diagram: solar-powered edge device, cellular uplink, server, and a web interface for searching the videos.">
+              <figcaption>The deployed system, from a solar-powered camera to a searchable web archive.</figcaption>
+            </figure>
+            <figure class="capture" data-kind="product">
+              <img src="assets/faunacodec-edge.webp" width="1664" height="500" loading="lazy" alt="Edge pipeline: a detector finds a deer, the frame splits into a region-of-interest stream and a background stream, frames are dropped and packed into an archive.">
+              <figcaption>On the camera: a detector finds the animal, and subject and background leave as separate streams.</figcaption>
+            </figure>
+            <figure class="capture" data-kind="product">
+              <img src="assets/faunacodec-server.webp" width="1664" height="560" loading="lazy" alt="Server pipeline: decode, fill skipped frames, composite the two streams, and optionally upscale the result two times.">
+              <figcaption>On the server: skipped frames are filled, the streams composited, and a diffusion upscaler can double the resolution.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project__pane">
+            <h2>FovCon</h2>
+            <p class="lead">A VR headset sharpens only the patch you are looking at.</p>
+            <p class="meta">In progress</p>
+          </div>
+          <div class="project__reel">
+            <figure class="patches">
+              <div class="patches__row">
+                <div class="patch"><img src="assets/patch-bicubic.webp" width="640" height="640" loading="lazy" alt="Close-up of the H.264 frame upscaled with bicubic: soft, blocky textiles."><p>Bicubic</p></div>
+                <div class="patch"><img src="assets/patch-fovcon.webp" width="640" height="640" loading="lazy" alt="The same close-up upscaled by a FovCon student: firmer edges on the textiles and the metal tray."><p>FovCon student</p></div>
+                <div class="patch"><img src="assets/patch-original.webp" width="640" height="640" loading="lazy" alt="The same close-up from the original high-resolution frame."><p>Original</p></div>
+              </div>
+              <figcaption>One H.264 patch at twice its pixel size.</figcaption>
+            </figure>
+            <dl class="figures">
+              <div><dt>Per foveal patch, on a Quest 3</dt><dd class="num">2 to 10 ms</dd></div>
+              <div><dt>Parameters per student</dt><dd class="num">0.06M to 2.1M</dd></div>
+              <div><dt>LPIPS, against 0.272 for bicubic</dt><dd class="num">0.19 to 0.22</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project__pane">
+            <h2>KineticSynth</h2>
+            <p class="lead">Text in, bodies and hands that obey physics out.</p>
+            <p class="meta">Lab project with Vangelis Metsis, in progress</p>
+          </div>
+          <div class="project__reel">
+            <ol class="rows">
+              <li><h3>HOIDiNi, reproduced on GRAB</h3><p>Matched its published FID and accuracy, after one fix to its FID code.</p></li>
+              <li><h3>A prefix-swap ablation</h3><p>How much of its score comes from the real opening frames.</p></li>
+              <li><h3>Data and rendering</h3><p>Dataset and body-model downloads, and Blender scenes of the output.</p></li>
+            </ol>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="papers" class="papers" aria-labelledby="papers-head">
+      <div class="container">
+        <h2 id="papers-head">Four papers, 2023 to 2026</h2>
+        <table class="index">
+          <thead><tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col">Where</th><th scope="col">Role</th></tr></thead>
+          <tbody>
+            <tr class="index__lead"><td class="num">2026</td><td><a class="link" href="https://github.com/imics-lab/FaunaCodec">FaunaCodec: ROI-aware video compression and reconstruction for wildlife monitoring</a></td><td>IEEE ICTAI</td><td>Author</td></tr>
+            <tr><td class="num">2024</td><td><a class="link" href="https://link.springer.com/chapter/10.1007/978-3-031-66538-7_20">The impact of data augmentation on time series classification models</a></td><td>Springer</td><td>Coauthor</td></tr>
+            <tr><td class="num">2024</td><td><a class="link" href="https://www.mdpi.com/2306-5354/11/4/299">BioDiffusion: a versatile diffusion model for biomedical signal synthesis</a></td><td>Bioengineering</td><td>Coauthor</td></tr>
+            <tr><td class="num">2023</td><td><a class="link" href="https://github.com/smiksha1701/bachelor-thesis">Analysis of differences between time tracking APIs</a></td><td>Bachelor thesis, JKU</td><td>Author</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="path" aria-labelledby="path-head">
+      <div class="container">
+        <h2 id="path-head">Kyiv, Linz, San Marcos</h2>
+        <ol class="steps">
+          <li>
+            <p class="steps__years num">2019 to 2022</p>
+            <h3>Applied mathematics</h3>
+            <p>BSc, Taras Shevchenko National University. Taught C++ algorithms to high-school students.</p>
+          </li>
+          <li>
+            <p class="steps__years num">2022 to 2023</p>
+            <h3>Artificial intelligence</h3>
+            <p>BSc, Johannes Kepler University. Helped displaced Ukrainian students and wrote up <a class="link" href="https://smiksha1701.github.io/JKU">what they needed</a>.</p>
+          </li>
+          <li>
+            <p class="steps__years num">2023 to now</p>
+            <h3>PhD, computer science</h3>
+            <p>Texas State University. Teaching assistant for C++ and Human Factors.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-head">
+      <div class="container contact__inner">
+        <div class="contact__head">
+          <h2 id="contact-head">Say hello</h2>
+          <p class="lead">Questions about the papers, code or a role: email works best.</p>
+        </div>
+        <ul class="channels">
+          <li class="channels__lead"><span>Email</span><a href="mailto:sakevich2001@gmail.com">sakevich2001@gmail.com</a></li>
+          <li><span>Code</span><a href="https://github.com/smiksha1701">github.com/smiksha1701</a></li>
+          <li><span>Profile</span><a href="https://www.linkedin.com/in/michael-sakevych">LinkedIn</a></li>
+          <li><span>CV</span><a href="cv.pdf">Download the PDF</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__mark">Mykhailo Sakevych</p>
+      <div class="footer__row">
+        <p>San Marcos, Texas. Updated December 2026.</p>
+        <p data-credits>Hero and FovCon frames from the Inter4K dataset; FaunaCodec slides from the ICTAI 2026 talk.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const f = document.querySelector('.fovea');
+    if (!f) return;
+    let x = 58, y = 52;
+    const set = () => { f.style.setProperty('--x', x + '%'); f.style.setProperty('--y', y + '%'); };
+    f.addEventListener('pointermove', (e) => {
+      const r = f.getBoundingClientRect();
+      x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+      y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+      set();
+    });
+    f.addEventListener('keydown', (e) => {
+      const step = 4, k = e.key;
+      if (k === 'ArrowLeft') x -= step; else if (k === 'ArrowRight') x += step;
+      else if (k === 'ArrowUp') y -= step; else if (k === 'ArrowDown') y += step; else return;
+      e.preventDefault();
+      x = Math.min(100, Math.max(0, x)); y = Math.min(100, Math.max(0, y));
+      set();
+    });
+  })();
+  </script>
+</body>
 </html>
