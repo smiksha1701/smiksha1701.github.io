@@ -42,7 +42,6 @@
         <figure class="viewer">
           <div class="viewer__head">
             <span>FovCon, live</span>
-            <button class="motion motion--hero" type="button" aria-pressed="false" hidden>Pause</button>
             <span>Inter4K clip 0878, H.264</span>
           </div>
           <div class="fovea" tabindex="0" role="img"
@@ -79,8 +78,7 @@
             <li><h3>Server</h3><p>Rebuilds every frame.</p></li>
             <li><h3>Web interface</h3><p>faunascope.txst.edu</p></li>
           </ol>
-          <span class="packet keep-motion" aria-hidden="true"></span>
-          <button class="motion motion--chain" type="button" aria-pressed="false" hidden>Pause</button>
+          <span class="packet" aria-hidden="true"></span>
         </div>
 
         <ol class="log">
@@ -90,7 +88,7 @@
               <p>Detect, split, select, pack.</p>
             </div>
             <div class="anim" data-anim="edge">
-              <div class="anim__bar"><p>A real run on a deer clip, frames 000 to 089 of 656</p><button class="motion" type="button" aria-pressed="false" hidden>Pause</button></div>
+              <div class="anim__bar"><p>A real run on a deer clip, frames 000 to 089 of 656</p></div>
               <ol class="edge">
                 <li>
                   <div class="cam" data-cam style="background-position: 33.3333% 37.5000%"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><rect data-box x="125" y="178" width="265" height="234"/></svg></div>
@@ -129,7 +127,7 @@
               <p>Of 14 stream frames the archive holds 5; the other 9 are rebuilt.</p>
             </div>
             <div class="anim lanes-wrap" data-anim="lanes">
-              <div class="anim__bar"><p>Frames 030 to 036 of the same clip</p><button class="motion" type="button" aria-pressed="false" hidden>Pause</button></div>
+              <div class="anim__bar"><p>Frames 030 to 036 of the same clip</p></div>
               <table class="lanes">
                 <caption class="visually-hidden">Seven frames of the deer clip: which arrive in the archive and which the server rebuilds</caption>
                 <thead><tr><th scope="col"><span class="visually-hidden">Lane</span></th><th scope="col">030</th><th scope="col">031</th><th scope="col">032</th><th scope="col">033</th><th scope="col">034</th><th scope="col">035</th><th scope="col">036</th></tr></thead>
@@ -163,7 +161,7 @@
         </div>
 
         <figure class="pipe anim" data-anim="pipe">
-          <div class="anim__bar"><p>Inter4K clip 0878, sixteen H.264 frames, a moving gaze point</p><button class="motion" type="button" aria-pressed="false" hidden>Pause</button></div>
+          <div class="anim__bar"><p>Inter4K clip 0878, sixteen H.264 frames, a moving gaze point</p></div>
           <div class="pipe__stage pipe__server">
             <p class="pipe__where">Server</p>
             <img class="pipe__img" data-seq="l" src="assets/fv/l00.webp" width="512" height="320" loading="lazy" alt="The low-resolution H.264 frame the server sends, at half size.">
