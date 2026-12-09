@@ -1,40 +1,71 @@
-// Figures rebuilt from real run data: the FaunaCodec deer clip (H.264 run) and the FovCon Inter4K window 0878.
-// They play as the page scrolls: each figure's frame follows its position in the viewport, so nothing moves
-// unless the reader scrolls. Every figure is readable without this script, on its still frame.
+// Project-page figures rebuilt from real run data: the FaunaCodec deer clip (H.264 run), the FovCon Inter4K
+// window 0878 and the HOIDiNi baseline samples rendered in Blender. Each figure plays while it is on screen and
+// has a Pause button. With reduced motion turned on in the system, each plays once and stops, with a Replay button.
+// Every figure is readable without this script, on its still frame.
 (() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const pad2 = (n) => String(n).padStart(2, '0');
   const pad3 = (n) => String(n).padStart(3, '0');
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const pingpong = (k, n) => { k = Math.floor(k) % (2 * n - 2); return k < n ? k : 2 * n - 2 - k; };
   const figs = [];
 
-  // 0 when the figure's top reaches 85% down the screen, 1 when its bottom rises to 40%.
-  const through = (el) => {
-    const r = el.getBoundingClientRect(), vh = window.innerHeight;
-    return clamp((0.85 * vh - r.top) / (0.45 * vh + r.height));
+  const add = (el, f) => {
+    f.el = el; f.t = 0; f.visible = false; f.paused = false;
+    const btn = el.querySelector('.motion');
+    f.label = () => { if (btn) { btn.textContent = f.done ? 'Replay' : f.paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', String(f.paused)); } };
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        if (f.done) { f.done = false; f.paused = false; f.t = 0; } else f.paused = !f.paused;
+        f.label();
+      });
+    }
+    figs.push(f);
+    return f;
   };
 
-  // Preload a numbered frame sequence; resolves once every frame has decoded.
-  const loadSeq = (prefix, count) => Promise.all(Array.from({ length: count }, (_, i) => {
-    const im = new Image(); im.src = `assets/fv/${prefix}${pad2(i)}.webp`;
-    return im.decode().then(() => im.src).catch(() => im.src);
-  }));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) { const f = figs.find((x) => x.el === e.target); if (f) f.visible = e.isIntersecting; }
+  }, { threshold: 0.25 });
 
-  // Hero: the FovCon window plays under the lens as the page leaves the first screen.
-  const hero = document.querySelector('.viewer');
-  if (hero) {
-    const base = hero.querySelector('.fovea__base'), lens = hero.querySelector('.fovea__lens');
-    const f = {
-      progress: () => clamp(window.scrollY / Math.max(1, hero.offsetTop + hero.offsetHeight)),
-      seek(p) { const i = pingpong(p * 45, 16); if (i !== this.i) { this.i = i; base.src = this.b[i]; lens.src = this.s[i]; } },
-    };
-    figs.push(f);
-    window.addEventListener('load', () => Promise.all([loadSeq('b', 16), loadSeq('s', 16)]).then(([b, s]) => { f.b = b; f.s = s; f.ready = true; update(); }));
-  }
+  let last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    for (const f of figs) {
+      if (!f.ready || !f.visible || f.paused || f.done) continue;
+      f.t += dt;
+      if (f.t >= f.dur) {
+        if (reduce.matches) { f.t = f.dur - 0.001; f.done = true; f.label(); } else f.t %= f.dur;
+      }
+      f.draw(f.t);
+    }
+    requestAnimationFrame(loop);
+  };
+
+  const loadSeq = (urls) => Promise.all(urls.map((u) => { const im = new Image(); im.src = u; return im.decode().then(() => u).catch(() => u); }));
+
+  // A plain frame sequence (the Blender renders).
+  document.querySelectorAll('[data-anim="seq"]').forEach((el) => {
+    const img = el.querySelector('img'), n = +el.dataset.count, fps = +el.dataset.fps || 10, base = el.dataset.src;
+    const urls = Array.from({ length: n }, (_, i) => `${base}${pad2(i)}.webp`);
+    const f = add(el, { dur: n / fps, draw(t) { const i = Math.min(n - 1, Math.floor(t * fps)); if (i !== this.i) { this.i = i; img.src = urls[i]; } } });
+    window.addEventListener('load', () => loadSeq(urls).then(() => { f.ready = true; }));
+  });
 
   // FaunaCodec, deployment chain: the archive travels from the field to the browser.
   const chain = document.querySelector('[data-anim="chain"]');
-  if (chain) figs.push({ ready: true, progress: () => through(chain), seek(p) { chain.style.setProperty('--p', p.toFixed(4)); } });
+  if (chain) {
+    add(chain, {
+      ready: true, dur: 6,
+      draw(t) {
+        const ease = (x) => x * x * (3 - 2 * x);
+        const leg = clamp((t - 0.4) / 4.6) * 3, k = Math.min(2, Math.floor(leg));
+        chain.style.setProperty('--p', ((k + ease(clamp(leg - k))) / 3).toFixed(4));
+        chain.classList.toggle('is-arrived', t > 5.3);
+      },
+    });
+  }
 
   // FaunaCodec, on the camera.
   const edge = document.querySelector('[data-anim="edge"]');
@@ -46,10 +77,9 @@
     const meters = {}, counts = {};
     edge.querySelectorAll('[data-m]').forEach((m) => { meters[m.dataset.m] = m; });
     edge.querySelectorAll('[data-c]').forEach((c) => { counts[c.dataset.c] = c; });
-    const f = {
-      progress: () => through(edge),
-      seek(p) { const n = this.d.steps.length, k = Math.round(p * (n - 1)); if (k !== this.f) { this.f = k; this.draw(k); } },
-      draw(k) {
+    const f = add(edge, {
+      draw(t) { const n = this.d.steps.length, k = Math.min(n - 1, Math.floor(t * 15)); if (k !== this.f) { this.f = k; this.frame(k); } },
+      frame(k) {
         const d = this.d, s = d.steps[k], C = d.cols;
         const at = (i, rows) => `${(i % C) * 100 / (C - 1)}% ${rows > 1 ? Math.floor(i / C) * 100 / (rows - 1) : 0}%`;
         cam.style.backgroundPosition = at(k, d.rows.cam);
@@ -72,15 +102,14 @@
         set('roi', r, d.roi_total); set('bg', b, d.bg_total);
         set('fd', k + 1, d.frames_total); set('det', k + 1, d.frames_total);
       },
-    };
+    });
     try {
       const d = JSON.parse(document.getElementById('edge-data').textContent);
-      f.d = d; f.f = -1; f.roiCum = []; f.bgCum = [];
+      f.d = d; f.f = -1; f.roiCum = []; f.bgCum = []; f.dur = (d.steps.length + 18) / 15;
       let r = 0, b = 0;
       for (const s of d.steps) { if (s.rk) r++; if (s.bk) b++; f.roiCum.push(r); f.bgCum.push(b); }
       f.ready = true;
     } catch (e) { /* the still frame stays */ }
-    figs.push(f);
   }
 
   // FaunaCodec, on the server: the rebuilt tiles fill in, then the composite row.
@@ -91,11 +120,10 @@
       ...lanes.querySelectorAll('tbody tr:nth-child(2) td.made'),
       ...lanes.querySelectorAll('tbody tr:nth-child(3) td'),
     ];
-    figs.push({
-      ready: true, shown: -1,
-      progress: () => through(lanes),
-      seek(p) {
-        const shown = Math.round(p * order.length);
+    add(lanes, {
+      ready: true, dur: 9, shown: -1,
+      draw(t) {
+        const shown = t < 0.8 ? 0 : Math.min(order.length, Math.floor((t - 0.8) / 0.32) + 1);
         if (shown === this.shown) return;
         this.shown = shown;
         order.forEach((td, i) => td.classList.toggle('is-off', i >= shown));
@@ -103,7 +131,7 @@
     });
   }
 
-  // FovCon pipeline: the gaze point travels and the window plays as the figure passes.
+  // FovCon pipeline: a gaze point travels while the window plays.
   const pipe = document.querySelector('[data-anim="pipe"]');
   if (pipe) {
     const imgs = { l: [...pipe.querySelectorAll('img[data-seq="l"]')], b: [...pipe.querySelectorAll('img[data-seq="b"]')], s: [...pipe.querySelectorAll('img[data-seq="s"]')] };
@@ -115,30 +143,22 @@
       pz.b.style.backgroundPosition = pos; pz.s.style.backgroundPosition = pos;
     };
     place(58, 52);
-    const f = {
-      progress: () => through(pipe),
-      seek(p) {
-        const t = p * Math.PI * 3;
-        place(50 + 30 * Math.sin(t * 0.9), 55 + 22 * Math.sin(t * 1.4 + 1));
-        const i = pingpong(p * 60, 16);
+    const seq = (p) => Array.from({ length: 16 }, (_, i) => `assets/fv/${p}${pad2(i)}.webp`);
+    const f = add(pipe, {
+      dur: 12,
+      draw(t) {
+        const w = (2 * Math.PI * t) / 12;
+        place(50 + 30 * Math.sin(w), 55 + 22 * Math.sin(2 * w + 1));
+        const i = pingpong(t * 10, 16);
         if (i === this.i) return;
         this.i = i;
         for (const k of ['l', 'b', 's']) for (const im of imgs[k]) im.src = this.seq[k][i];
         pz.b.style.backgroundImage = `url(${this.seq.b[i]})`; pz.s.style.backgroundImage = `url(${this.seq.s[i]})`;
       },
-    };
-    figs.push(f);
-    window.addEventListener('load', () => Promise.all([loadSeq('l', 16), loadSeq('b', 16), loadSeq('s', 16)]).then(([l, b, s]) => { f.seq = { l, b, s }; f.ready = true; update(); }));
+    });
+    window.addEventListener('load', () => Promise.all(['l', 'b', 's'].map((p) => loadSeq(seq(p)))).then(([l, b, s]) => { f.seq = { l, b, s }; f.ready = true; }));
   }
 
-  // One read of the layout per frame, only when the page has scrolled or resized.
-  let queued = false;
-  function update() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; for (const f of figs) if (f.ready) f.seek(f.progress()); });
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+  for (const f of figs) { f.label(); io.observe(f.el); }
+  requestAnimationFrame(loop);
 })();

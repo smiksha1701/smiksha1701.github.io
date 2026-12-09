@@ -30,7 +30,7 @@
   <main id="top">
     <section class="hero" aria-labelledby="hero-head">
       <div class="container hero__inner">
-        <div class="hero__text settle">
+        <div class="hero__text">
           <h1 id="hero-head">Small video, sharp where it matters.</h1>
           <p class="lead">Mykhailo Sakevych, Texas State PhD student, building generative models for compressed video.</p>
           <div class="actions">
@@ -41,11 +41,11 @@
 
         <figure class="viewer">
           <div class="viewer__head">
-            <span>FovCon, live</span>
+            <span>FovCon</span>
             <span>Inter4K clip 0878, H.264</span>
           </div>
           <div class="fovea" tabindex="0" role="img"
-               aria-label="A market street clip decoded from H.264. Inside a movable circle the FovCon student upscales the frame; outside it is plain bicubic. Arrow keys move the circle.">
+               aria-label="A market street frame decoded from H.264. Inside a movable circle the FovCon student upscales the frame; outside it is plain bicubic. Arrow keys move the circle.">
             <img class="fovea__base" src="assets/fv/b00.webp" width="1024" height="640" alt="" fetchpriority="high">
             <img class="fovea__lens" src="assets/fv/s00.webp" width="1024" height="640" alt="">
             <span class="fovea__ring" aria-hidden="true"></span>
@@ -59,157 +59,42 @@
       </div>
     </section>
 
-    <section id="research" class="project" aria-labelledby="fauna-head">
+    <section id="research" class="research" aria-labelledby="research-head">
       <div class="container">
-        <div class="statement">
-          <p class="fig num">80<span class="fig__unit">times smaller</span></p>
-          <div class="statement__text">
-            <h2 id="fauna-head">FaunaCodec</h2>
-            <p class="lead">Camera traps send the animal sharp and the background cheap: archives 46 to 80 times smaller than the camera&rsquo;s own H.264, with DCVC, H.264, H.265 or AV1.</p>
+        <h2 id="research-head">Research</h2>
+
+        <article class="work" aria-labelledby="fauna-head">
+          <div class="work__text">
+            <h3 id="fauna-head">FaunaCodec</h3>
+            <p class="lead">Camera traps send the animal sharp and the background cheap.</p>
+            <p class="stat"><span class="stat__num">46 to 80&times;</span> smaller archives than the camera&rsquo;s own H.264</p>
             <p class="meta">Presented at IEEE ICTAI 2026, Boca Raton, November 2026</p>
-            <a class="link" href="https://github.com/imics-lab/FaunaCodec">Code on GitHub</a>
+            <div class="work__links"><a class="btn btn--secondary" href="faunacodec.html">Project page</a><a class="link" href="https://github.com/imics-lab/FaunaCodec">Code on GitHub</a></div>
           </div>
-        </div>
+          <a class="work__pic" href="faunacodec.html" tabindex="-1" aria-hidden="true"><img src="assets/fc/still.webp" width="960" height="540" loading="lazy" alt=""></a>
+        </article>
 
-        <div class="anim chain-wrap" data-anim="chain">
-          <ol class="chain" aria-label="Deployment, from the field to the browser">
-            <li><h3>Edge device</h3><p>Compresses each clip on solar power.</p></li>
-            <li><h3>Cellular uplink</h3><p>One small archive per clip.</p></li>
-            <li><h3>Server</h3><p>Rebuilds every frame.</p></li>
-            <li><h3>Web interface</h3><p>faunascope.txst.edu</p></li>
-          </ol>
-          <span class="packet" aria-hidden="true"></span>
-        </div>
-
-        <ol class="log">
-          <li>
-            <div class="log__text">
-              <h3>On the camera</h3>
-              <p>Detect, split, select, pack.</p>
-            </div>
-            <div class="anim" data-anim="edge">
-              <div class="anim__bar"><p>A real run on a deer clip, frames 000 to 089 of 656</p></div>
-              <ol class="edge">
-                <li>
-                  <div class="cam" data-cam style="background-position: 33.3333% 37.5000%"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true"><rect data-box x="125" y="178" width="265" height="234"/></svg></div>
-                  <p class="read"><span data-frame>frame 033</span><span data-src>tracked, conf 0.82</span></p>
-                  <h4>Detect</h4>
-                  <p>MegaDetector every 15th frame, tracking between.</p>
-                </li>
-                <li>
-                  <div class="streams">
-                    <div class="stream"><div class="stream__img stream__img--roi" data-roi style="background-position: 33.3333% 33.3333%"></div><span>ROI stream</span></div>
-                    <div class="stream"><div class="stream__img stream__img--bg" data-bg style="background-position: 55.5556% 0.0000%"></div><span>Background</span></div>
-                  </div>
-                  <h4>Split</h4>
-                  <p>The animal at CRF 20, the background at CRF 38.</p>
-                </li>
-                <li>
-                  <svg class="sched" viewBox="0 0 300 112" preserveAspectRatio="none" aria-hidden="true">
-                    <g><line class="t k" data-f="0" x1="1.67" x2="1.67" y1="14" y2="50"/><line class="t" data-f="1" x1="5.0" x2="5.0" y1="40" y2="50"/><line class="t" data-f="2" x1="8.33" x2="8.33" y1="40" y2="50"/><line class="t k" data-f="3" x1="11.67" x2="11.67" y1="14" y2="50"/><line class="t" data-f="4" x1="15.0" x2="15.0" y1="40" y2="50"/><line class="t" data-f="5" x1="18.33" x2="18.33" y1="40" y2="50"/><line class="t k" data-f="6" x1="21.67" x2="21.67" y1="14" y2="50"/><line class="t" data-f="7" x1="25.0" x2="25.0" y1="40" y2="50"/><line class="t" data-f="8" x1="28.33" x2="28.33" y1="40" y2="50"/><line class="t k" data-f="9" x1="31.67" x2="31.67" y1="14" y2="50"/><line class="t" data-f="10" x1="35.0" x2="35.0" y1="40" y2="50"/><line class="t" data-f="11" x1="38.33" x2="38.33" y1="40" y2="50"/><line class="t k" data-f="12" x1="41.67" x2="41.67" y1="14" y2="50"/><line class="t" data-f="13" x1="45.0" x2="45.0" y1="40" y2="50"/><line class="t" data-f="14" x1="48.33" x2="48.33" y1="40" y2="50"/><line class="t k" data-f="15" x1="51.67" x2="51.67" y1="14" y2="50"/><line class="t" data-f="16" x1="55.0" x2="55.0" y1="40" y2="50"/><line class="t k" data-f="17" x1="58.33" x2="58.33" y1="14" y2="50"/><line class="t" data-f="18" x1="61.67" x2="61.67" y1="40" y2="50"/><line class="t k" data-f="19" x1="65.0" x2="65.0" y1="14" y2="50"/><line class="t" data-f="20" x1="68.33" x2="68.33" y1="40" y2="50"/><line class="t k" data-f="21" x1="71.67" x2="71.67" y1="14" y2="50"/><line class="t" data-f="22" x1="75.0" x2="75.0" y1="40" y2="50"/><line class="t k" data-f="23" x1="78.33" x2="78.33" y1="14" y2="50"/><line class="t" data-f="24" x1="81.67" x2="81.67" y1="40" y2="50"/><line class="t" data-f="25" x1="85.0" x2="85.0" y1="40" y2="50"/><line class="t k" data-f="26" x1="88.33" x2="88.33" y1="14" y2="50"/><line class="t" data-f="27" x1="91.67" x2="91.67" y1="40" y2="50"/><line class="t" data-f="28" x1="95.0" x2="95.0" y1="40" y2="50"/><line class="t k" data-f="29" x1="98.33" x2="98.33" y1="14" y2="50"/><line class="t" data-f="30" x1="101.67" x2="101.67" y1="40" y2="50"/><line class="t k" data-f="31" x1="105.0" x2="105.0" y1="14" y2="50"/><line class="t" data-f="32" x1="108.33" x2="108.33" y1="40" y2="50"/><line class="t k" data-f="33" x1="111.67" x2="111.67" y1="14" y2="50"/><line class="t fut" data-f="34" x1="115.0" x2="115.0" y1="40" y2="50"/><line class="t k fut" data-f="35" x1="118.33" x2="118.33" y1="14" y2="50"/><line class="t fut" data-f="36" x1="121.67" x2="121.67" y1="40" y2="50"/><line class="t k fut" data-f="37" x1="125.0" x2="125.0" y1="14" y2="50"/><line class="t fut" data-f="38" x1="128.33" x2="128.33" y1="40" y2="50"/><line class="t k fut" data-f="39" x1="131.67" x2="131.67" y1="14" y2="50"/><line class="t fut" data-f="40" x1="135.0" x2="135.0" y1="40" y2="50"/><line class="t fut" data-f="41" x1="138.33" x2="138.33" y1="40" y2="50"/><line class="t k fut" data-f="42" x1="141.67" x2="141.67" y1="14" y2="50"/><line class="t fut" data-f="43" x1="145.0" x2="145.0" y1="40" y2="50"/><line class="t fut" data-f="44" x1="148.33" x2="148.33" y1="40" y2="50"/><line class="t k fut" data-f="45" x1="151.67" x2="151.67" y1="14" y2="50"/><line class="t fut" data-f="46" x1="155.0" x2="155.0" y1="40" y2="50"/><line class="t k fut" data-f="47" x1="158.33" x2="158.33" y1="14" y2="50"/><line class="t fut" data-f="48" x1="161.67" x2="161.67" y1="40" y2="50"/><line class="t k fut" data-f="49" x1="165.0" x2="165.0" y1="14" y2="50"/><line class="t fut" data-f="50" x1="168.33" x2="168.33" y1="40" y2="50"/><line class="t k fut" data-f="51" x1="171.67" x2="171.67" y1="14" y2="50"/><line class="t fut" data-f="52" x1="175.0" x2="175.0" y1="40" y2="50"/><line class="t fut" data-f="53" x1="178.33" x2="178.33" y1="40" y2="50"/><line class="t k fut" data-f="54" x1="181.67" x2="181.67" y1="14" y2="50"/><line class="t fut" data-f="55" x1="185.0" x2="185.0" y1="40" y2="50"/><line class="t fut" data-f="56" x1="188.33" x2="188.33" y1="40" y2="50"/><line class="t k fut" data-f="57" x1="191.67" x2="191.67" y1="14" y2="50"/><line class="t fut" data-f="58" x1="195.0" x2="195.0" y1="40" y2="50"/><line class="t fut" data-f="59" x1="198.33" x2="198.33" y1="40" y2="50"/><line class="t k fut" data-f="60" x1="201.67" x2="201.67" y1="14" y2="50"/><line class="t fut" data-f="61" x1="205.0" x2="205.0" y1="40" y2="50"/><line class="t fut" data-f="62" x1="208.33" x2="208.33" y1="40" y2="50"/><line class="t k fut" data-f="63" x1="211.67" x2="211.67" y1="14" y2="50"/><line class="t fut" data-f="64" x1="215.0" x2="215.0" y1="40" y2="50"/><line class="t fut" data-f="65" x1="218.33" x2="218.33" y1="40" y2="50"/><line class="t k fut" data-f="66" x1="221.67" x2="221.67" y1="14" y2="50"/><line class="t fut" data-f="67" x1="225.0" x2="225.0" y1="40" y2="50"/><line class="t fut" data-f="68" x1="228.33" x2="228.33" y1="40" y2="50"/><line class="t k fut" data-f="69" x1="231.67" x2="231.67" y1="14" y2="50"/><line class="t fut" data-f="70" x1="235.0" x2="235.0" y1="40" y2="50"/><line class="t fut" data-f="71" x1="238.33" x2="238.33" y1="40" y2="50"/><line class="t k fut" data-f="72" x1="241.67" x2="241.67" y1="14" y2="50"/><line class="t fut" data-f="73" x1="245.0" x2="245.0" y1="40" y2="50"/><line class="t fut" data-f="74" x1="248.33" x2="248.33" y1="40" y2="50"/><line class="t k fut" data-f="75" x1="251.67" x2="251.67" y1="14" y2="50"/><line class="t fut" data-f="76" x1="255.0" x2="255.0" y1="40" y2="50"/><line class="t fut" data-f="77" x1="258.33" x2="258.33" y1="40" y2="50"/><line class="t k fut" data-f="78" x1="261.67" x2="261.67" y1="14" y2="50"/><line class="t fut" data-f="79" x1="265.0" x2="265.0" y1="40" y2="50"/><line class="t fut" data-f="80" x1="268.33" x2="268.33" y1="40" y2="50"/><line class="t k fut" data-f="81" x1="271.67" x2="271.67" y1="14" y2="50"/><line class="t fut" data-f="82" x1="275.0" x2="275.0" y1="40" y2="50"/><line class="t fut" data-f="83" x1="278.33" x2="278.33" y1="40" y2="50"/><line class="t k fut" data-f="84" x1="281.67" x2="281.67" y1="14" y2="50"/><line class="t fut" data-f="85" x1="285.0" x2="285.0" y1="40" y2="50"/><line class="t fut" data-f="86" x1="288.33" x2="288.33" y1="40" y2="50"/><line class="t k fut" data-f="87" x1="291.67" x2="291.67" y1="14" y2="50"/><line class="t fut" data-f="88" x1="295.0" x2="295.0" y1="40" y2="50"/><line class="t fut" data-f="89" x1="298.33" x2="298.33" y1="40" y2="50"/></g><g><line class="t k" data-f="0" x1="1.67" x2="1.67" y1="72" y2="108"/><line class="t" data-f="1" x1="5.0" x2="5.0" y1="98" y2="108"/><line class="t" data-f="2" x1="8.33" x2="8.33" y1="98" y2="108"/><line class="t" data-f="3" x1="11.67" x2="11.67" y1="98" y2="108"/><line class="t" data-f="4" x1="15.0" x2="15.0" y1="98" y2="108"/><line class="t" data-f="5" x1="18.33" x2="18.33" y1="98" y2="108"/><line class="t k" data-f="6" x1="21.67" x2="21.67" y1="72" y2="108"/><line class="t" data-f="7" x1="25.0" x2="25.0" y1="98" y2="108"/><line class="t" data-f="8" x1="28.33" x2="28.33" y1="98" y2="108"/><line class="t" data-f="9" x1="31.67" x2="31.67" y1="98" y2="108"/><line class="t" data-f="10" x1="35.0" x2="35.0" y1="98" y2="108"/><line class="t" data-f="11" x1="38.33" x2="38.33" y1="98" y2="108"/><line class="t k" data-f="12" x1="41.67" x2="41.67" y1="72" y2="108"/><line class="t" data-f="13" x1="45.0" x2="45.0" y1="98" y2="108"/><line class="t" data-f="14" x1="48.33" x2="48.33" y1="98" y2="108"/><line class="t" data-f="15" x1="51.67" x2="51.67" y1="98" y2="108"/><line class="t" data-f="16" x1="55.0" x2="55.0" y1="98" y2="108"/><line class="t" data-f="17" x1="58.33" x2="58.33" y1="98" y2="108"/><line class="t k" data-f="18" x1="61.67" x2="61.67" y1="72" y2="108"/><line class="t" data-f="19" x1="65.0" x2="65.0" y1="98" y2="108"/><line class="t" data-f="20" x1="68.33" x2="68.33" y1="98" y2="108"/><line class="t" data-f="21" x1="71.67" x2="71.67" y1="98" y2="108"/><line class="t" data-f="22" x1="75.0" x2="75.0" y1="98" y2="108"/><line class="t" data-f="23" x1="78.33" x2="78.33" y1="98" y2="108"/><line class="t k" data-f="24" x1="81.67" x2="81.67" y1="72" y2="108"/><line class="t" data-f="25" x1="85.0" x2="85.0" y1="98" y2="108"/><line class="t" data-f="26" x1="88.33" x2="88.33" y1="98" y2="108"/><line class="t" data-f="27" x1="91.67" x2="91.67" y1="98" y2="108"/><line class="t" data-f="28" x1="95.0" x2="95.0" y1="98" y2="108"/><line class="t" data-f="29" x1="98.33" x2="98.33" y1="98" y2="108"/><line class="t k" data-f="30" x1="101.67" x2="101.67" y1="72" y2="108"/><line class="t" data-f="31" x1="105.0" x2="105.0" y1="98" y2="108"/><line class="t" data-f="32" x1="108.33" x2="108.33" y1="98" y2="108"/><line class="t" data-f="33" x1="111.67" x2="111.67" y1="98" y2="108"/><line class="t fut" data-f="34" x1="115.0" x2="115.0" y1="98" y2="108"/><line class="t fut" data-f="35" x1="118.33" x2="118.33" y1="98" y2="108"/><line class="t k fut" data-f="36" x1="121.67" x2="121.67" y1="72" y2="108"/><line class="t fut" data-f="37" x1="125.0" x2="125.0" y1="98" y2="108"/><line class="t fut" data-f="38" x1="128.33" x2="128.33" y1="98" y2="108"/><line class="t fut" data-f="39" x1="131.67" x2="131.67" y1="98" y2="108"/><line class="t fut" data-f="40" x1="135.0" x2="135.0" y1="98" y2="108"/><line class="t fut" data-f="41" x1="138.33" x2="138.33" y1="98" y2="108"/><line class="t k fut" data-f="42" x1="141.67" x2="141.67" y1="72" y2="108"/><line class="t fut" data-f="43" x1="145.0" x2="145.0" y1="98" y2="108"/><line class="t fut" data-f="44" x1="148.33" x2="148.33" y1="98" y2="108"/><line class="t fut" data-f="45" x1="151.67" x2="151.67" y1="98" y2="108"/><line class="t fut" data-f="46" x1="155.0" x2="155.0" y1="98" y2="108"/><line class="t fut" data-f="47" x1="158.33" x2="158.33" y1="98" y2="108"/><line class="t k fut" data-f="48" x1="161.67" x2="161.67" y1="72" y2="108"/><line class="t fut" data-f="49" x1="165.0" x2="165.0" y1="98" y2="108"/><line class="t fut" data-f="50" x1="168.33" x2="168.33" y1="98" y2="108"/><line class="t fut" data-f="51" x1="171.67" x2="171.67" y1="98" y2="108"/><line class="t fut" data-f="52" x1="175.0" x2="175.0" y1="98" y2="108"/><line class="t fut" data-f="53" x1="178.33" x2="178.33" y1="98" y2="108"/><line class="t k fut" data-f="54" x1="181.67" x2="181.67" y1="72" y2="108"/><line class="t fut" data-f="55" x1="185.0" x2="185.0" y1="98" y2="108"/><line class="t fut" data-f="56" x1="188.33" x2="188.33" y1="98" y2="108"/><line class="t fut" data-f="57" x1="191.67" x2="191.67" y1="98" y2="108"/><line class="t fut" data-f="58" x1="195.0" x2="195.0" y1="98" y2="108"/><line class="t fut" data-f="59" x1="198.33" x2="198.33" y1="98" y2="108"/><line class="t k fut" data-f="60" x1="201.67" x2="201.67" y1="72" y2="108"/><line class="t fut" data-f="61" x1="205.0" x2="205.0" y1="98" y2="108"/><line class="t fut" data-f="62" x1="208.33" x2="208.33" y1="98" y2="108"/><line class="t fut" data-f="63" x1="211.67" x2="211.67" y1="98" y2="108"/><line class="t fut" data-f="64" x1="215.0" x2="215.0" y1="98" y2="108"/><line class="t fut" data-f="65" x1="218.33" x2="218.33" y1="98" y2="108"/><line class="t k fut" data-f="66" x1="221.67" x2="221.67" y1="72" y2="108"/><line class="t fut" data-f="67" x1="225.0" x2="225.0" y1="98" y2="108"/><line class="t fut" data-f="68" x1="228.33" x2="228.33" y1="98" y2="108"/><line class="t fut" data-f="69" x1="231.67" x2="231.67" y1="98" y2="108"/><line class="t fut" data-f="70" x1="235.0" x2="235.0" y1="98" y2="108"/><line class="t fut" data-f="71" x1="238.33" x2="238.33" y1="98" y2="108"/><line class="t k fut" data-f="72" x1="241.67" x2="241.67" y1="72" y2="108"/><line class="t fut" data-f="73" x1="245.0" x2="245.0" y1="98" y2="108"/><line class="t fut" data-f="74" x1="248.33" x2="248.33" y1="98" y2="108"/><line class="t fut" data-f="75" x1="251.67" x2="251.67" y1="98" y2="108"/><line class="t fut" data-f="76" x1="255.0" x2="255.0" y1="98" y2="108"/><line class="t fut" data-f="77" x1="258.33" x2="258.33" y1="98" y2="108"/><line class="t k fut" data-f="78" x1="261.67" x2="261.67" y1="72" y2="108"/><line class="t fut" data-f="79" x1="265.0" x2="265.0" y1="98" y2="108"/><line class="t fut" data-f="80" x1="268.33" x2="268.33" y1="98" y2="108"/><line class="t fut" data-f="81" x1="271.67" x2="271.67" y1="98" y2="108"/><line class="t fut" data-f="82" x1="275.0" x2="275.0" y1="98" y2="108"/><line class="t fut" data-f="83" x1="278.33" x2="278.33" y1="98" y2="108"/><line class="t k fut" data-f="84" x1="281.67" x2="281.67" y1="72" y2="108"/><line class="t fut" data-f="85" x1="285.0" x2="285.0" y1="98" y2="108"/><line class="t fut" data-f="86" x1="288.33" x2="288.33" y1="98" y2="108"/><line class="t fut" data-f="87" x1="291.67" x2="291.67" y1="98" y2="108"/><line class="t fut" data-f="88" x1="295.0" x2="295.0" y1="98" y2="108"/><line class="t fut" data-f="89" x1="298.33" x2="298.33" y1="98" y2="108"/></g>
-                    <line class="head" data-head x1="111.67" x2="111.67" y1="4" y2="112"/>
-                  </svg>
-                  <p class="read"><span>ROI kept <b data-rk>14</b></span><span>background kept <b data-bk>6</b></span></p>
-                  <h4>Select</h4>
-                  <p>Every 2nd frame while the deer moves, every 3rd when still; background every 6th.</p>
-                </li>
-                <li>
-                  <ul class="files" aria-label="Archive contents"><li><span>roi.bin</span><span class="meter" aria-hidden="true"><i data-m="roi" style="transform: scaleX(0.0603)"></i></span><b data-c="roi">14/232</b></li><li><span>bg.bin</span><span class="meter" aria-hidden="true"><i data-m="bg" style="transform: scaleX(0.0545)"></i></span><b data-c="bg">6/110</b></li><li><span>frame_drop.json</span><span class="meter" aria-hidden="true"><i data-m="fd" style="transform: scaleX(0.0518)"></i></span><b data-c="fd">34/656</b></li><li><span>roi_detections.json</span><span class="meter" aria-hidden="true"><i data-m="det" style="transform: scaleX(0.0518)"></i></span><b data-c="det">34/656</b></li><li><span>meta.json</span><span class="meter" aria-hidden="true"><i data-m="meta" style="transform: scaleX(0)"></i></span><b data-c="meta">waits</b></li></ul>
-                  <h4>Pack</h4>
-                  <p>Everything goes into one ZIP per clip.</p>
-                </li>
-              </ol>
-            </div>
-          </li>
-          <li>
-            <div class="log__text">
-              <h3>On the server</h3>
-              <p>Of 14 stream frames the archive holds 5; the other 9 are rebuilt.</p>
-            </div>
-            <div class="anim lanes-wrap" data-anim="lanes">
-              <div class="anim__bar"><p>Frames 030 to 036 of the same clip</p></div>
-              <table class="lanes">
-                <caption class="visually-hidden">Seven frames of the deer clip: which arrive in the archive and which the server rebuilds</caption>
-                <thead><tr><th scope="col"><span class="visually-hidden">Lane</span></th><th scope="col">030</th><th scope="col">031</th><th scope="col">032</th><th scope="col">033</th><th scope="col">034</th><th scope="col">035</th><th scope="col">036</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">ROI<small>AMT fills the gaps</small></th><td class="made"><span class="lt" style="background-position: 0.0000% 0%"></span><span class="visually-hidden">rebuilt</span></td><td class="in"><span class="lt" style="background-position: 16.6667% 0%"></span><span class="visually-hidden">arrived</span></td><td class="made"><span class="lt" style="background-position: 33.3333% 0%"></span><span class="visually-hidden">rebuilt</span></td><td class="in"><span class="lt" style="background-position: 50.0000% 0%"></span><span class="visually-hidden">arrived</span></td><td class="made"><span class="lt" style="background-position: 66.6667% 0%"></span><span class="visually-hidden">rebuilt</span></td><td class="in"><span class="lt" style="background-position: 83.3333% 0%"></span><span class="visually-hidden">arrived</span></td><td class="made"><span class="lt" style="background-position: 100.0000% 0%"></span><span class="visually-hidden">rebuilt</span></td></tr>
-                  <tr><th scope="row">Background<small>a linear blend</small></th><td class="in"><span class="lt" style="background-position: 0.0000% 50%"></span><span class="visually-hidden">arrived</span></td><td class="made"><span class="lt" style="background-position: 16.6667% 50%"></span><span class="visually-hidden">rebuilt</span></td><td class="made"><span class="lt" style="background-position: 33.3333% 50%"></span><span class="visually-hidden">rebuilt</span></td><td class="made"><span class="lt" style="background-position: 50.0000% 50%"></span><span class="visually-hidden">rebuilt</span></td><td class="made"><span class="lt" style="background-position: 66.6667% 50%"></span><span class="visually-hidden">rebuilt</span></td><td class="made"><span class="lt" style="background-position: 83.3333% 50%"></span><span class="visually-hidden">rebuilt</span></td><td class="in"><span class="lt" style="background-position: 100.0000% 50%"></span><span class="visually-hidden">arrived</span></td></tr>
-                  <tr class="lanes__out"><th scope="row">Composite<small>a soft mask</small></th><td class="out"><span class="lt" style="background-position: 0.0000% 100%"></span><span class="visually-hidden">frame</span></td><td class="out"><span class="lt" style="background-position: 16.6667% 100%"></span><span class="visually-hidden">frame</span></td><td class="out"><span class="lt" style="background-position: 33.3333% 100%"></span><span class="visually-hidden">frame</span></td><td class="out"><span class="lt" style="background-position: 50.0000% 100%"></span><span class="visually-hidden">frame</span></td><td class="out"><span class="lt" style="background-position: 66.6667% 100%"></span><span class="visually-hidden">frame</span></td><td class="out"><span class="lt" style="background-position: 83.3333% 100%"></span><span class="visually-hidden">frame</span></td><td class="out"><span class="lt" style="background-position: 100.0000% 100%"></span><span class="visually-hidden">frame</span></td></tr>
-                </tbody>
-              </table>
-              <ul class="legend"><li class="legend__in">Arrived in the archive</li><li class="legend__made">Rebuilt on the server</li></ul>
-              <p class="lanes__note">Optional: S3Diff or OSEDiff upscales 1280 &times; 720 to 2560 &times; 1440, for viewing only.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="project" aria-labelledby="fovcon-head">
-      <div class="container">
-        <div class="split">
-          <div class="split__text">
-            <h2 id="fovcon-head">FovCon</h2>
+        <article class="work" aria-labelledby="fovcon-head">
+          <div class="work__text">
+            <h3 id="fovcon-head">FovCon</h3>
             <p class="lead">A VR headset sharpens only the patch you are looking at.</p>
+            <p class="stat"><span class="stat__num">2 to 10 ms</span> per foveal patch on a Quest 3</p>
             <p class="meta">In progress</p>
+            <div class="work__links"><a class="btn btn--secondary" href="fovcon.html">Project page</a></div>
           </div>
-          <dl class="facts">
-            <div><dt>Per foveal patch, on a Quest 3</dt><dd class="num">2 to 10 ms</dd></div>
-            <div><dt>Parameters per student</dt><dd class="num">0.06M to 2.1M</dd></div>
-            <div><dt>LPIPS, against 0.272 for bicubic</dt><dd class="num">0.19 to 0.22</dd></div>
-          </dl>
-        </div>
+          <a class="work__pic" href="fovcon.html" tabindex="-1" aria-hidden="true"><img src="assets/fv/still.webp" width="1024" height="640" loading="lazy" alt=""></a>
+        </article>
 
-        <figure class="pipe anim" data-anim="pipe">
-          <div class="anim__bar"><p>Inter4K clip 0878, sixteen H.264 frames, a moving gaze point</p></div>
-          <div class="pipe__stage pipe__server">
-            <p class="pipe__where">Server</p>
-            <img class="pipe__img" data-seq="l" src="assets/fv/l00.webp" width="512" height="320" loading="lazy" alt="The low-resolution H.264 frame the server sends, at half size.">
-            <h3>Half resolution, low bitrate</h3>
-            <p>The game or video, sent as H.264.</p>
+        <article class="work" aria-labelledby="kinetic-head">
+          <div class="work__text">
+            <h3 id="kinetic-head">KineticSynth</h3>
+            <p class="lead">Text in, bodies and hands that obey physics out.</p>
+            <p class="stat"><span class="stat__num">FID 0.160</span> reproducing HOIDiNi on GRAB, against 0.159 published</p>
+            <p class="meta">In progress</p>
+            <div class="work__links"><a class="btn btn--secondary" href="kineticsynth.html">Project page</a></div>
           </div>
-          <div class="pipe__stage pipe__headset">
-            <p class="pipe__where">Headset</p>
-            <div class="pipe__lane">
-              <img class="pipe__img" data-seq="b" src="assets/fv/b00.webp" width="1024" height="640" loading="lazy" alt="The same frame upscaled two times with bicubic.">
-              <h3>Whole view</h3>
-              <p>Decoded and upscaled 2&times; with bicubic.</p>
-            </div>
-            <div class="pipe__lane pipe__lane--fovea">
-              <div class="pz-row">
-                <div class="pz"><div class="pz__img" data-pz="b" style="background-image: url(assets/fv/b00.webp)"></div><span>Bicubic</span></div>
-                <div class="pz"><div class="pz__img" data-pz="s" style="background-image: url(assets/fv/s00.webp)"></div><span>Student</span></div>
-              </div>
-              <h3>Where you look</h3>
-              <p>The gaze patch, its mask and the last output go to a student on the Quest 3 GPU.</p>
-            </div>
-          </div>
-          <div class="pipe__stage pipe__out">
-            <p class="pipe__where">On screen</p>
-            <div class="gaze" data-gaze aria-hidden="true">
-              <img data-seq="b" src="assets/fv/b00.webp" width="1024" height="640" loading="lazy" alt="">
-              <img class="gaze__lens" data-seq="s" src="assets/fv/s00.webp" width="1024" height="640" loading="lazy" alt="">
-              <span class="gaze__ring"></span>
-            </div>
-            <p>The sharp patch is feathered into the bicubic frame.</p>
-          </div>
-          <figcaption>Trained offline: OSEDiff and CTMSR teachers distilled into pixel-space students.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="project" aria-labelledby="kinetic-head">
-      <div class="container split split--rows">
-        <div class="split__text">
-          <h2 id="kinetic-head">KineticSynth</h2>
-          <p class="lead">Text in, bodies and hands that obey physics out.</p>
-          <p class="meta">Lab project with Vangelis Metsis, in progress</p>
-        </div>
-        <ol class="rows">
-          <li><h3>HOIDiNi, reproduced on GRAB</h3><p>Matched its published FID and accuracy, after one fix to its FID code.</p></li>
-          <li><h3>A prefix-swap ablation</h3><p>How much of its score comes from the real opening frames.</p></li>
-          <li><h3>Data and rendering</h3><p>Dataset and body-model downloads, and Blender scenes of the output.</p></li>
-        </ol>
+          <a class="work__pic" href="kineticsynth.html" tabindex="-1" aria-hidden="true"><img src="assets/ks/still.webp" width="1152" height="720" loading="lazy" alt=""></a>
+        </article>
       </div>
     </section>
 
@@ -270,7 +155,7 @@
   <footer class="footer">
     <div class="container footer__row">
       <p>Mykhailo Sakevych, San Marcos, Texas. Updated December 2026.</p>
-      <p data-credits>Hero frame from the Inter4K dataset, upscaled by a FovCon student.</p>
+      <p data-credits>Frames from the Inter4K dataset, upscaled by a FovCon student; deer footage from the FaunaCodec field node; HOIDiNi samples rendered in Blender.</p>
     </div>
   </footer>
 
@@ -296,7 +181,5 @@
     });
   })();
   </script>
-  <script type="application/json" id="edge-data">{"frames_total":656,"roi_total":232,"bg_total":110,"roi_map":[0,3,6,9,12,15,17,19,21,23,26,29,31,33,35,37,39,42,45,47,49,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96,99,102,105,108,111,114,117,120,123,126,129,132,135,137,139,141,144,147,150,152,154,156,159,162,165,168,171,174,177,180,183,186,189,192,195,197,199],"bg_map":[0,6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,138,144,150,156,162,168,174,180,186,192,198],"cell":[320,180],"cols":10,"rows":{"cam":9,"roi":4,"bg":2},"steps":[{"f":0,"box":[0.0461,0.2972,0.2414,0.5833],"conf":0.78,"r":0,"b":0,"rk":true,"bk":true},{"f":1,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":0,"b":0,"rk":false,"bk":false},{"f":2,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":0,"b":0,"rk":false,"bk":false},{"f":3,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":1,"b":0,"rk":true,"bk":false},{"f":4,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":1,"b":0,"rk":false,"bk":false},{"f":5,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":1,"b":0,"rk":false,"bk":false},{"f":6,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":2,"b":1,"rk":true,"bk":true},{"f":7,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":2,"b":1,"rk":false,"bk":false},{"f":8,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":2,"b":1,"rk":false,"bk":false},{"f":9,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":3,"b":1,"rk":true,"bk":false},{"f":10,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":3,"b":1,"rk":false,"bk":false},{"f":11,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":3,"b":1,"rk":false,"bk":false},{"f":12,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":4,"b":2,"rk":true,"bk":true},{"f":13,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":4,"b":2,"rk":false,"bk":false},{"f":14,"box":[0.0461,0.2958,0.2414,0.5819],"conf":0.78,"r":4,"b":2,"rk":false,"bk":false},{"f":15,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":5,"b":2,"rk":true,"bk":false},{"f":16,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":5,"b":2,"rk":false,"bk":false},{"f":17,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":6,"b":2,"rk":true,"bk":false},{"f":18,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":6,"b":3,"rk":false,"bk":true},{"f":19,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":7,"b":3,"rk":true,"bk":false},{"f":20,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":7,"b":3,"rk":false,"bk":false},{"f":21,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":8,"b":3,"rk":true,"bk":false},{"f":22,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":8,"b":3,"rk":false,"bk":false},{"f":23,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":9,"b":3,"rk":true,"bk":false},{"f":24,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":9,"b":4,"rk":false,"bk":true},{"f":25,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":9,"b":4,"rk":false,"bk":false},{"f":26,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":10,"b":4,"rk":true,"bk":false},{"f":27,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":10,"b":4,"rk":false,"bk":false},{"f":28,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":10,"b":4,"rk":false,"bk":false},{"f":29,"box":[0.0742,0.2597,0.2711,0.5861],"conf":0.86,"r":11,"b":4,"rk":true,"bk":false},{"f":30,"box":[0.0977,0.2472,0.3047,0.5722],"conf":0.82,"r":11,"b":5,"rk":false,"bk":true},{"f":31,"box":[0.0977,0.2472,0.3047,0.5722],"conf":0.82,"r":12,"b":5,"rk":true,"bk":false},{"f":32,"box":[0.0977,0.2472,0.3047,0.5722],"conf":0.82,"r":12,"b":5,"rk":false,"bk":false},{"f":33,"box":[0.0977,0.2472,0.3047,0.5722],"conf":0.82,"r":13,"b":5,"rk":true,"bk":false},{"f":34,"box":[0.0977,0.2472,0.3047,0.5722],"conf":0.82,"r":13,"b":5,"rk":false,"bk":false},{"f":35,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":14,"b":5,"rk":true,"bk":false},{"f":36,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":14,"b":6,"rk":false,"bk":true},{"f":37,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":15,"b":6,"rk":true,"bk":false},{"f":38,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":15,"b":6,"rk":false,"bk":false},{"f":39,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":16,"b":6,"rk":true,"bk":false},{"f":40,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":16,"b":6,"rk":false,"bk":false},{"f":41,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":16,"b":6,"rk":false,"bk":false},{"f":42,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":17,"b":7,"rk":true,"bk":true},{"f":43,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":17,"b":7,"rk":false,"bk":false},{"f":44,"box":[0.0984,0.2472,0.3047,0.5722],"conf":0.82,"r":17,"b":7,"rk":false,"bk":false},{"f":45,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":18,"b":7,"rk":true,"bk":false},{"f":46,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":18,"b":7,"rk":false,"bk":false},{"f":47,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":19,"b":7,"rk":true,"bk":false},{"f":48,"box":[0.1062,0.2111,0.3039,0.5833],"conf":0.87,"r":19,"b":8,"rk":false,"bk":true},{"f":49,"box":[0.1062,0.2111,0.3039,0.5833],"conf":0.87,"r":20,"b":8,"rk":true,"bk":false},{"f":50,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":20,"b":8,"rk":false,"bk":false},{"f":51,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":21,"b":8,"rk":true,"bk":false},{"f":52,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":21,"b":8,"rk":false,"bk":false},{"f":53,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":21,"b":8,"rk":false,"bk":false},{"f":54,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":22,"b":9,"rk":true,"bk":true},{"f":55,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":22,"b":9,"rk":false,"bk":false},{"f":56,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":22,"b":9,"rk":false,"bk":false},{"f":57,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":23,"b":9,"rk":true,"bk":false},{"f":58,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":23,"b":9,"rk":false,"bk":false},{"f":59,"box":[0.1062,0.2125,0.3039,0.5833],"conf":0.87,"r":23,"b":9,"rk":false,"bk":false},{"f":60,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":24,"b":10,"rk":true,"bk":true},{"f":61,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":24,"b":10,"rk":false,"bk":false},{"f":62,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":24,"b":10,"rk":false,"bk":false},{"f":63,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":25,"b":10,"rk":true,"bk":false},{"f":64,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":25,"b":10,"rk":false,"bk":false},{"f":65,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":25,"b":10,"rk":false,"bk":false},{"f":66,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":26,"b":11,"rk":true,"bk":true},{"f":67,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":26,"b":11,"rk":false,"bk":false},{"f":68,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":26,"b":11,"rk":false,"bk":false},{"f":69,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":27,"b":11,"rk":true,"bk":false},{"f":70,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":27,"b":11,"rk":false,"bk":false},{"f":71,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":27,"b":11,"rk":false,"bk":false},{"f":72,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":28,"b":12,"rk":true,"bk":true},{"f":73,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":28,"b":12,"rk":false,"bk":false},{"f":74,"box":[0.1055,0.2111,0.3055,0.5875],"conf":0.87,"r":28,"b":12,"rk":false,"bk":false},{"f":75,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":29,"b":12,"rk":true,"bk":false},{"f":76,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":29,"b":12,"rk":false,"bk":false},{"f":77,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":29,"b":12,"rk":false,"bk":false},{"f":78,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":30,"b":13,"rk":true,"bk":true},{"f":79,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":30,"b":13,"rk":false,"bk":false},{"f":80,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":30,"b":13,"rk":false,"bk":false},{"f":81,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":31,"b":13,"rk":true,"bk":false},{"f":82,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":31,"b":13,"rk":false,"bk":false},{"f":83,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":31,"b":13,"rk":false,"bk":false},{"f":84,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":32,"b":14,"rk":true,"bk":true},{"f":85,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":32,"b":14,"rk":false,"bk":false},{"f":86,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":32,"b":14,"rk":false,"bk":false},{"f":87,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":33,"b":14,"rk":true,"bk":false},{"f":88,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":33,"b":14,"rk":false,"bk":false},{"f":89,"box":[0.1062,0.2069,0.3039,0.5917],"conf":0.89,"r":33,"b":14,"rk":false,"bk":false}]}</script>
-  <script src="site.js" defer></script>
 </body>
 </html>

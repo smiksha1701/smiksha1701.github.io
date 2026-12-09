@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KineticSynth, Mykhailo Sakevych</title>
+  <meta name="description" content="KineticSynth: physically grounded text-to-activity synthesis; HOIDiNi baseline reproduction and renders.">
+  <meta name="theme-color" content="#060b1f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <nav class="container bar__inner" aria-label="Main">
+      <a class="wordmark" href="index.html#top">Mykhailo Sakevych</a>
+      <ul class="bar__links">
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#papers">Papers</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+      <a class="btn btn--secondary bar__action" href="mailto:sakevich2001@gmail.com">Email me</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="phead" aria-labelledby="p-head">
+      <div class="container phead__grid">
+        <div class="phead__inner">
+        <h1 id="p-head">KineticSynth</h1>
+        <p class="lead">Text in, bodies and hands that obey physics out.</p>
+        <p class="meta">Physically grounded text-to-activity synthesis, in progress</p>
+        <div class="actions"><a class="btn btn--primary" href="#renders-head">See the samples</a><a class="link phead__back" href="index.html#research">All research</a></div>
+        </div>
+        <img class="phead__pic" src="assets/ks/still.webp" width="1152" height="720" alt="A jointed stick figure at a table lifting a teapot, from a HOIDiNi baseline sample.">
+      </div>
+    </section>
+
+    <section class="abstract" aria-labelledby="abs-head">
+      <div class="container split">
+        <h2 id="abs-head">Abstract</h2>
+        <div class="abstract__text">
+          <p>Cameras and assistants in the home need to recognize what a person is doing down to the hands and the objects they touch, but real home footage is costly to label, private, and short on rare events. Text-to-motion generators could supply new activities, yet their output floats above the floor, passes hands through objects and misses the grasp.</p>
+          <p>KineticSynth, proposed to Amazon Research Awards, generates text-conditioned body and hand-object motion with a diffusion model over SMPL-X and MANO parameters, under physical constraints applied during training, at every sampling step and as a final repair. Because the output is body-model parameters, each episode can be rendered from home-device camera positions with pose, contact, depth and segmentation labels attached.</p>
+          <p>My part so far: reproducing the HOIDiNi hand-object baseline on GRAB, a prefix-swap ablation of its conditioning, and the data and Blender visualization pipeline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" aria-labelledby="renders-head">
+      <div class="container">
+        <h2 id="renders-head">HOIDiNi, reproduced</h2>
+        <p class="lead renders__lead">Two samples from my run of the HOIDiNi baseline, rendered in Blender: body and hands as joints in yellow, the object in pale blue, predicted contacts in red.</p>
+        <div class="renders">
+          <figure class="anim render" data-anim="seq" data-src="assets/ks/flute_pass/" data-count="51" data-fps="10">
+            <div class="anim__bar"><p>GRAB intent: flute, pass</p><button class="motion" type="button" aria-pressed="false" hidden>Pause</button></div>
+            <img src="assets/ks/flute_pass/30.webp" width="960" height="720" loading="lazy" alt="A jointed stick figure at a table lifts a flute in both hands.">
+          </figure>
+          <figure class="anim render" data-anim="seq" data-src="assets/ks/teapot_pour/" data-count="51" data-fps="10">
+            <div class="anim__bar"><p>GRAB intent: teapot, pour</p><button class="motion" type="button" aria-pressed="false" hidden>Pause</button></div>
+            <img src="assets/ks/teapot_pour/30.webp" width="960" height="720" loading="lazy" alt="A jointed stick figure at a table lifts a teapot and tilts it to pour.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" aria-labelledby="work-head">
+      <div class="container split split--rows">
+        <h2 id="work-head">What I built</h2>
+        <ol class="rows">
+          <li><h3>HOIDiNi, reproduced on GRAB</h3><p>Matched its published FID and ground-truth accuracy, after one fix to its FID code.</p></li>
+          <li><h3>A prefix-swap ablation</h3><p>How much of its score comes from the real opening frames.</p></li>
+          <li><h3>Data and rendering</h3><p>Dataset and body-model downloads, and Blender scenes of the output.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="refs-sec" aria-labelledby="refs-head">
+      <div class="container split">
+        <h2 id="refs-head">References</h2>
+        <ol class="refs">
+          <li><span class="refs__who">Ron, Tevet, Sawdayee and Bermano, 2026.</span> <a class="link" href="https://arxiv.org/abs/2506.15625">HOIDiNi: Human-Object Interaction through Diffusion Noise Optimization</a>. <span class="refs__where">Conference on Computer Vision and Pattern Recognition, Workshops. The baseline reproduced here.</span></li>
+          <li><span class="refs__who">Taheri, Ghorbani, Black and Tzionas, 2020.</span> <cite>GRAB: A Dataset of Whole-Body Human Grasping of Objects</cite>. <span class="refs__where">European Conference on Computer Vision (ECCV).</span></li>
+          <li><span class="refs__who">Tevet et al., 2023.</span> <cite>Human Motion Diffusion Model</cite>. <span class="refs__where">International Conference on Learning Representations (ICLR).</span></li>
+          <li><span class="refs__who">Yuan et al., 2023.</span> <cite>PhysDiff: Physics-Guided Human Motion Diffusion Model</cite>. <span class="refs__where">International Conference on Computer Vision (ICCV).</span></li>
+          <li><span class="refs__who">Guo et al., 2022.</span> <cite>Generating Diverse and Natural 3D Human Motions from Text</cite>. <span class="refs__where">Conference on Computer Vision and Pattern Recognition (CVPR). HumanML3D.</span></li>
+          <li><span class="refs__who">Pavlakos et al., 2019.</span> <cite>Expressive Body Capture: 3D Hands, Face, and Body from a Single Image</cite>. <span class="refs__where">Conference on Computer Vision and Pattern Recognition (CVPR). SMPL-X.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p>Mykhailo Sakevych, San Marcos, Texas. Updated December 2026.</p>
+      <p data-credits>Frames from the Inter4K dataset, upscaled by a FovCon student; deer footage from the FaunaCodec field node; HOIDiNi samples rendered in Blender.</p>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FovCon, Mykhailo Sakevych</title>
+  <meta name="description" content="FovCon: foveated generative upscaling for VR streaming, distilled students on the Meta Quest 3.">
+  <meta name="theme-color" content="#060b1f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <nav class="container bar__inner" aria-label="Main">
+      <a class="wordmark" href="index.html#top">Mykhailo Sakevych</a>
+      <ul class="bar__links">
+        <li><a href="index.html#research">Research</a></li>
+        <li><a href="index.html#papers">Papers</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+      <a class="btn btn--secondary bar__action" href="mailto:sakevich2001@gmail.com">Email me</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="phead" aria-labelledby="p-head">
+      <div class="container phead__grid">
+        <div class="phead__inner">
+        <h1 id="p-head">FovCon</h1>
+        <p class="lead">A VR headset sharpens only the patch you are looking at.</p>
+        <p class="meta">Foveated generative upscaling for VR streaming, in progress</p>
+        <div class="actions"><a class="btn btn--primary" href="#how-head">See it run</a><a class="link phead__back" href="index.html#research">All research</a></div>
+        </div>
+        <img class="phead__pic" src="assets/fv/still.webp" width="1024" height="640" alt="A market street at half resolution, sharpened by the FovCon student only inside a circle where the viewer looks.">
+      </div>
+    </section>
+
+    <section class="abstract" aria-labelledby="abs-head">
+      <div class="container split">
+        <h2 id="abs-head">Abstract</h2>
+        <div class="abstract__text">
+          <p>In a VR stream the server can send low-bitrate video at half resolution and let the headset upscale only the region the viewer is looking at, the fovea, with a learned generative super-resolution model. The periphery gets cheap bicubic interpolation, which the eye does not resolve there.</p>
+          <p>One-step diffusion and consistency super-resolution models such as OSEDiff and CTMSR are far too slow for a headset. FovCon distils them into tiny pixel-space convolutional students, 0.06M to 2.1M parameters, that take a codec-degraded low-resolution patch and a gaze mask.</p>
+          <p>The students run entirely on the Meta Quest 3 GPU at roughly 2 to 10 ms per foveal patch. On 100 H.264-coded Inter4K windows they cut LPIPS against the original from 0.272 for bicubic to 0.19 to 0.22, with less temporal flicker than either teacher. Next: measuring the bandwidth saving directly and a user study of perceptual equivalence.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" aria-labelledby="how-head">
+      <div class="container">
+        <div class="split">
+          <h2 id="how-head">One frame on the headset</h2>
+          <dl class="facts">
+            <div><dt>Per foveal patch, on a Quest 3</dt><dd class="num">2 to 10 ms</dd></div>
+            <div><dt>Parameters per student</dt><dd class="num">0.06M to 2.1M</dd></div>
+            <div><dt>LPIPS, against 0.272 for bicubic</dt><dd class="num">0.19 to 0.22</dd></div>
+          </dl>
+        </div>
+        <figure class="pipe anim" data-anim="pipe">
+          <div class="anim__bar"><p>Inter4K clip 0878, sixteen H.264 frames, a moving gaze point</p><button class="motion" type="button" aria-pressed="false" hidden>Pause</button></div>
+          <div class="pipe__stage pipe__server">
+            <p class="pipe__where">Server</p>
+            <img class="pipe__img" data-seq="l" src="assets/fv/l00.webp" width="512" height="320" loading="lazy" alt="The low-resolution H.264 frame the server sends, at half size.">
+            <h3>Half resolution, low bitrate</h3>
+            <p>The game or video, sent as H.264.</p>
+          </div>
+          <div class="pipe__stage pipe__headset">
+            <p class="pipe__where">Headset</p>
+            <div class="pipe__lane">
+              <img class="pipe__img" data-seq="b" src="assets/fv/b00.webp" width="1024" height="640" loading="lazy" alt="The same frame upscaled two times with bicubic.">
+              <h3>Whole view</h3>
+              <p>Decoded and upscaled 2&times; with bicubic.</p>
+            </div>
+            <div class="pipe__lane pipe__lane--fovea">
+              <div class="pz-row">
+                <div class="pz"><div class="pz__img" data-pz="b" style="background-image: url(assets/fv/b00.webp)"></div><span>Bicubic</span></div>
+                <div class="pz"><div class="pz__img" data-pz="s" style="background-image: url(assets/fv/s00.webp)"></div><span>Student</span></div>
+              </div>
+              <h3>Where you look</h3>
+              <p>The gaze patch, its mask and the last output go to a student on the Quest 3 GPU.</p>
+            </div>
+          </div>
+          <div class="pipe__stage pipe__out">
+            <p class="pipe__where">On screen</p>
+            <div class="gaze" data-gaze aria-hidden="true">
+              <img data-seq="b" src="assets/fv/b00.webp" width="1024" height="640" loading="lazy" alt="">
+              <img class="gaze__lens" data-seq="s" src="assets/fv/s00.webp" width="1024" height="640" loading="lazy" alt="">
+              <span class="gaze__ring"></span>
+            </div>
+            <p>The sharp patch is feathered into the bicubic frame.</p>
+          </div>
+          <figcaption>Trained offline: OSEDiff and CTMSR teachers distilled into pixel-space students.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="refs-sec" aria-labelledby="refs-head">
+      <div class="container split">
+        <h2 id="refs-head">References</h2>
+        <ol class="refs">
+          <li><span class="refs__who">Kaplanyan et al., 2019.</span> <a class="link" href="https://doi.org/10.1145/3355089.3356557">DeepFovea: Neural Reconstruction for Foveated Rendering and Video Compression using Learned Statistics of Natural Videos</a>. <span class="refs__where">ACM Transactions on Graphics.</span></li>
+          <li><span class="refs__who">Wu, Sun, Ma and Zhang, 2024.</span> <a class="link" href="https://arxiv.org/abs/2406.08177">One-Step Effective Diffusion Network for Real-World Image Super-Resolution</a>. <span class="refs__where">Advances in Neural Information Processing Systems (NeurIPS). OSEDiff, the first teacher.</span></li>
+          <li><span class="refs__who">You et al., 2025.</span> <a class="link" href="https://arxiv.org/abs/2503.20349">Consistency Trajectory Matching for One-Step Generative Super-Resolution</a>. <span class="refs__where">International Conference on Computer Vision (ICCV). CTMSR, the second teacher.</span></li>
+          <li><span class="refs__who">Lai et al., 2018.</span> <cite>Learning Blind Video Temporal Consistency</cite>. <span class="refs__where">European Conference on Computer Vision (ECCV). The flicker measure.</span></li>
+          <li><span class="refs__who">Zhang et al., 2018.</span> <cite>The Unreasonable Effectiveness of Deep Features as a Perceptual Metric</cite>. <span class="refs__where">Conference on Computer Vision and Pattern Recognition (CVPR). LPIPS.</span></li>
+          <li><span class="refs__who">Mantiuk et al., 2021.</span> <cite>FovVideoVDP: A Visible Difference Predictor for Wide Field-of-View Video</cite>. <span class="refs__where">ACM Transactions on Graphics.</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p>Mykhailo Sakevych, San Marcos, Texas. Updated December 2026.</p>
+      <p data-credits>Frames from the Inter4K dataset, upscaled by a FovCon student; deer footage from the FaunaCodec field node; HOIDiNi samples rendered in Blender.</p>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
